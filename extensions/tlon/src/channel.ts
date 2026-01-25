@@ -295,6 +295,16 @@ export const tlonPlugin: ChannelPlugin = {
       hint: formatTargetHint(),
     },
   },
+  threading: {
+    buildToolContext: ({ context, hasRepliedRef }) => {
+      const channelId = (context.OriginatingTo ?? context.To)?.trim() || undefined;
+      return {
+        currentChannelId: channelId,
+        currentThreadTs: context.ReplyToId,
+        hasRepliedRef,
+      };
+    },
+  },
   outbound: tlonOutbound,
   status: {
     defaultRuntime: {

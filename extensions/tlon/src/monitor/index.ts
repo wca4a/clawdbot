@@ -320,6 +320,7 @@ export async function monitorTlonProvider(opts: MonitorTlonOpts = {}): Promise<v
       MessageSid: messageId,
       OriginatingChannel: "tlon",
       OriginatingTo: `tlon:${isGroup ? groupChannel : botShipName}`,
+      ReplyToId: parentId ?? undefined,
     });
 
     const dispatchStartTime = Date.now();
