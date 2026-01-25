@@ -68,11 +68,12 @@ export async function sendGroupMessage({
       nest: `chat/${hostShip}/${channelName}`,
       action: replyToId
         ? {
-            reply: {
-              id: replyToId,
-              delta: {
-                add: {
-                  memo: {
+            // Thread reply - needs post wrapper around reply action
+            post: {
+              reply: {
+                id: replyToId,
+                action: {
+                  add: {
                     content: story,
                     author: fromShip,
                     sent: sentAt,
@@ -82,6 +83,7 @@ export async function sendGroupMessage({
             },
           }
         : {
+            // Regular post - needs post wrapper around add action
             post: {
               add: {
                 content: story,

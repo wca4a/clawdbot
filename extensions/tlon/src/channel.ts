@@ -295,6 +295,13 @@ export const tlonPlugin: ChannelPlugin = {
       hint: formatTargetHint(),
     },
   },
+  mentions: {
+    stripPatterns: ({ ctx }) => {
+      const botShip = (ctx.To ?? "").replace(/^tlon:/, "");
+      if (!botShip) return [];
+      return [`~${botShip}`, `@${botShip}`];
+    },
+  },
   threading: {
     buildToolContext: ({ context, hasRepliedRef }) => {
       const channelId = (context.OriginatingTo ?? context.To)?.trim() || undefined;
